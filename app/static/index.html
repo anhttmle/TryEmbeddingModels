@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAI Embedding</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <p class="kicker">Local bench</p>
+    <h1>SAI Embedding</h1>
+    <p id="model-name" class="model">Đang tải danh sách model...</p>
+    <p id="status" class="status">Đang kiểm tra model...</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <label for="embed-model">Model</label>
+      <select id="embed-model"></select>
+      <label for="embed-dim">Số chiều</label>
+      <select id="embed-dim"></select>
+      <label for="embed-first">Câu 1 <span>tiền tố “văn bản:”</span></label>
+      <textarea id="embed-first" rows="3">Nhấn nút sấy kính trên bảng điều khiển điều hòa để làm tan sương mù trên kính lái.</textarea>
+      <label for="embed-second">Câu 2 <span>cùng tiền tố “văn bản:”, có thể bỏ trống</span></label>
+      <textarea id="embed-second" rows="3">Bật chế độ sấy kính lái khi kính bị mờ.</textarea>
+      <button type="button" id="embed-run">So sánh embedding</button>
+      <div id="embed-result" class="result" hidden></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

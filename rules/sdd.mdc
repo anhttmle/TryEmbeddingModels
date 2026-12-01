@@ -1,0 +1,36 @@
+---
+description: Spec-driven development. Before specifying, designing, splitting tasks, implementing, fixing bugs, verifying specs or contracts, updating the backlog, or committing, read the matching skill and follow it in order.
+alwaysApply: true
+---
+
+# Spec-driven development
+
+When the request matches a row, read that skill and follow its steps in order before any other action. Do not work from memory of the skill.
+
+| Request | Skill |
+|---|---|
+| New or changed requirements | `sdd-requirements` |
+| Design, after requirements exist | `sdd-design` |
+| Task breakdown | `sdd-tasks` |
+| Implement one named task | `sdd-task-execute` |
+| Bug or wrong behavior | `fix-bug` |
+| Spec consistency review | `verify-spec` |
+| Caller/callee contract review | `verify-api-contract` |
+| Task status change | `update-backlog` |
+| Git commit | `commit-code` |
+
+`sdd-requirements`, `sdd-design`, and `sdd-tasks` write spec files only. They do not change application code.
+
+## Gates
+
+1. Spec root: the directory whose child folders contain `requirements.md`. If none exists, use `specs/`.
+2. Before changing application code, read that feature's `requirements.md` and `design.md`. If either is missing, stop and ask for it.
+3. Change only the named task. Do not start the next task in the same turn.
+4. Write a failing test for that task's acceptance criteria before implementation.
+5. Do not add behavior the spec does not state.
+6. If a design choice is not in the spec, append it to that feature's `decision_log.md` before continuing.
+7. If the code is wrong, change the code. If the spec is wrong or silent, stop and ask. Do not edit the spec to match the bug.
+8. After a task status change, follow `update-backlog`.
+9. If `AGENT.md` exists, update it when layout, commands, or contracts change. If `ONBOARDING.md` exists, update it when contributor setup changes.
+
+Discover modules, tests, and interfaces from the spec and the repository. Do not assume a language, framework, or directory layout.
